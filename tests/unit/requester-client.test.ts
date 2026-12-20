@@ -539,7 +539,7 @@ describe('OhppRequesterClient', () => {
         readFileSync(
           resolve(
             dirname(fileURLToPath(import.meta.url)),
-            '../../../../docs/04-specification/examples/device-attestation.json',
+            '../fixtures/device-attestation.json',
           ),
           'utf-8',
         ),

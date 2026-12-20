@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Open Human Participation Protocol SDK for Node.js/TypeScript",
   "type": "module",
+  "files": ["dist"],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -29,7 +30,7 @@
     "protocol",
     "sdk"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=18.0.0"
   },

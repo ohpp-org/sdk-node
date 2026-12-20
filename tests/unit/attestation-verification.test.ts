@@ -262,7 +262,7 @@ describe('ResolutionMethod wire spelling', () => {
 
 // Shared device-attestation example
 const fixturePath = new URL(
-  '../../../../docs/04-specification/examples/device-attestation.json',
+  '../fixtures/device-attestation.json',
   import.meta.url,
 );
 const vector = JSON.parse(readFileSync(fixturePath, 'utf-8')) as {
