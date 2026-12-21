@@ -22,18 +22,18 @@ Run `make test` for the fixture check and all Vitest tests. Aggregate V8 coverag
 
 ## Resolution methods
 
-Use `ResolutionMethod` for new messages. Write `auto-approved` for an automated reply. When reading `innerAttestation.resolution.method`, handle `auto-approved`, `autoApproved` and `auto_approved` as automated. Older signed records retain their original spelling. Do not replace historical cases in a reader with a single check for the new spelling. For a human-only action require `direct` and the necessary evidence. See the [upgrade order](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/01-message-schemas.md#upgrade-automated-results).
+Use `ResolutionMethod` for new messages. Write `auto-approved` for an automated reply. When reading `innerAttestation.resolution.method`, handle `auto-approved`, `autoApproved` and `auto_approved` as automated. Older signed records retain their original spelling. Do not replace historical cases in a reader with a single check for the new spelling. For a human-only action require `direct` and the necessary evidence. See the [upgrade order](https://github.com/ohpp-org/protocol/blob/main/docs/04-specification/01-message-schemas.md#upgrade-automated-results).
 
 ## Connect a service
 
-`sendRequest` checks the selected protocol version against the advertised range. Compare the signed version and answer to the original request after verification. [Check the same five exchanges in both SDKs](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/06-conformance.md).
+`sendRequest` checks the selected protocol version against the advertised range. Compare the signed version and answer to the original request after verification. [Check the same five exchanges in both SDKs](https://github.com/ohpp-org/protocol/blob/main/docs/04-specification/06-conformance.md).
 
 1. Create [client options](src/domain/config.ts) with your app ID, name, base URL, callback path, Resolver URL and a [credential store](src/domain/interfaces.ts).
-2. Expose the metadata and registration callback described in the [Requester guide](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/06-getting-started/02-integrate-requester.md). Express users can import `ohppAppMetadataMiddleware` and `ohppCallbackMiddleware` from `@ohpp/sdk/express`.
+2. Expose the metadata and registration callback described in the [Requester guide](https://github.com/ohpp-org/protocol/blob/main/docs/06-getting-started/02-integrate-requester.md). Express users can import `ohppAppMetadataMiddleware` and `ohppCallbackMiddleware` from `@ohpp/sdk/express`.
 3. Use [OhppRequesterClient](src/services/ohpp-requester-client.ts) to call `sendRequest`. Store the returned request ID and the original question. Use `getStatus` to poll or `cancelRequest` to withdraw the question.
 4. Match the signed result to the expected request and evaluate the method and answer before applying any effect. `getStatus(requestId, userId, { requireDirect: true })` polls and fails closed unless the verified signed method is `direct`; call `verifyAttestation(envelope, { expectedRequestId, requireDirect })` when checking an envelope directly. These options check the Resolver-signed method only, not device evidence or the person's identity. If you require device evidence, call `verifyDeviceAttestation(envelope, expectedRequestId)` and require a valid result. Request IDs match by UUID value across hyphenated/compact spellings, case-insensitively; opaque IDs must match exactly. By default, a `delegated` result requires nested direct evidence signed by the same Resolver. Preserve the original Resolver binding through verification.
 
-[Response format](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/01-message-schemas.md#attestation-envelope) · [Signed example](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/examples/device-attestation.json)
+[Response format](https://github.com/ohpp-org/protocol/blob/main/docs/04-specification/01-message-schemas.md#attestation-envelope) · [Signed example](https://github.com/ohpp-org/protocol/blob/main/docs/04-specification/examples/device-attestation.json)
 
 ## Verify a forwarded select response
 

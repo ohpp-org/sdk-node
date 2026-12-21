@@ -6,7 +6,7 @@ Use synthetic examples. Remove customer data, tokens and credentials from report
 
 ## Sync the signed example
 
-The [public protocol example](https://github.com/itsrobbie/open-human-participation-protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/examples/device-attestation.json) is the source of `tests/fixtures/device-attestation.json`. Copy the exact bytes from a reviewed protocol commit. Keep the revision below and the source link in sync.
+The [public protocol example](https://github.com/ohpp-org/protocol/blob/99c04b928c0cf902843085ac4b69a419b4788241/docs/04-specification/examples/device-attestation.json) is the source of `tests/fixtures/device-attestation.json`. Copy the exact bytes from a reviewed protocol commit. Keep the revision below and the source link in sync.
 
 ```sh
 revision=99c04b928c0cf902843085ac4b69a419b4788241
